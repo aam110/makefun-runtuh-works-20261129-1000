@@ -1,64 +1,49 @@
 # RUNTUH WORKS — 12 Parts · 5 Tools · 4 Arenas
 
-[![make.fun](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
-[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/aam110/makefun-runtuh-works-20261129-1000/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
-[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/aam110/makefun-runtuh-works-20261129-1000/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
+[![Best Physics Sandbox Game](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
+[![Rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/aam110/makefun-runtuh-works-20261129-1000/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
+[![Reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/aam110/makefun-runtuh-works-20261129-1000/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300)
 
-Entry for the make.fun bounty: https://make.fun/bounty/best-physics-sandbox-game-20261129-0300
+Sandbox fisika 2D (Canvas 2D, tanpa jaringan): bangun menara, jembatan, dan
+kendaraan dari 8 part, lalu uji dengan gravitasi, angin, dan gempa. Beam
+memanas hijau → kuning → merah saat terbebani dan patah melewati batasnya.
 
-## The game
+## Cara main
 
-**RUNTUH WORKS** is a 2D physics sandbox (Canvas 2D, zero network, all art and
-sound procedural). Gravity, wind and earthquakes act on everything you build.
-Beams heat up under load — green → yellow → red — then snap, and the whole
-structure really collapses: dust, debris, velocity vectors and a centre-of-mass
-marker show the physics as a visible system, not a static pile of boxes.
+- **Toolbar kiri:** Beam ×12, Wheel ×4, Rope ×6, Spring ×3, Plank ×8,
+  Anchor ×4, Motor ×2, Balloon ×2 — klik part lalu klik di arena untuk menaruh.
+- **Tools:** Grab, Cut Rope, Bom Runtuh, Angin Kencang, Gempa 7.0 (masing-masing ×5).
+- **Kontrol:** slider gravitasi / angin / gempa, tombol GEMPA, Spasi = gempa,
+  R = reset, tombol 1–4 = ganti arena.
+- **Sistem terlihat:** vektor kecepatan, pusat massa, garis beban, meter gempa,
+  legenda material kayu / baja / karet dengan batas patahnya.
 
-- **12 parts, 5 tools, 4 arenas** — Beam ×12, Plank ×8, Wheel ×4, Rope ×6,
-  Spring ×3, Anchor ×4, Motor ×2, Balloon ×2; materials Kayu / Baja / Karet
-  with different break thresholds.
-- **4 named arenas (campaign):** 1) Menara Merapi — build a 6-floor tower that
-  survives a 7.0 SR quake; 2) Jembatan Kali Brantas — a bridge that holds a
-  12-ton truck; 3) Landasan Pantai — launch a vehicle off the ramp and land
-  it whole; 4) Gudang Runtuh — free-build, then demolish it all.
-- **Results screen** with stability score, medal (Perak/Emas), STRUKTUR
-  rating, and per-arena results with route replay.
-- **Full side-panel HUD:** objective, part inventory with counts, gravity /
-  wind / quake controls, live stress meter, arena minimap, material legend.
-- **In-scene annotations:** load path, weak joint, wind vector, centre of
-  mass, collapse point.
-- **Sound:** WebAudio oscillator effects (place, snap, collapse, wind, win) —
-  no audio files.
+## 4 arena (campaign)
 
-## How to play
+1. **Menara Merapi** — bangun menara 6 lantai, tahan gempa 7.0.
+2. **Jembatan Kali Brantas** — jembatan baja tahan truk 12 ton.
+3. **Landasan Pantai** — rakit kendaraan, lompati ramp, mendarat di pantai.
+4. **Gudang Runtuh** — free-build lalu hancurkan dengan bom runtuh.
 
-Open `game/index.html` in desktop Chrome (or serve `game/` with any static
-server). Pick a tool in the toolbar (keys 1–8), click two points to place a
-beam/plank/rope/spring, one click for wheel/motor/balloon/anchor. Press **G**
-or the GEMPA! button to trigger an earthquake, **Space** to pause, **R** to
-reset, **N** for the next arena.
+Layar hasil menampilkan skor stabilitas / keruntuhan, medali, rating
+**STRUKTUR** (A = tahan gempa), dan replay rute keempat arena.
 
-## Files
+## Langit berlapis
 
-- `game/index.html` — page + toolbar (≤1 MiB)
-- `game/style.css` — page chrome
-- `game/src/physics.js` — verlet points, beams/ropes/springs, stress + break
-- `game/src/arenas.js` — the 4 named arenas, part inventory, tower/bridge/vehicle builders
-- `game/src/render.js` — living scene + full HUD, minimap, annotations, results screen
-- `game/src/shots.js` — deterministic screenshot staging (real simulation, fixed steps)
-- `game/src/input.js` — mouse + keyboard building
-- `game/src/audio.js` — WebAudio sound effects
-- `game/src/main.js` — game loop + `?shot=N` staging
-- `main.ts` — harness program (Node stdlib only): copies `game/` +
-  `screenshots/` to `/output` and writes `dossier.json`
-- `screenshots/` — 4 real gameplay renders (cover: tower mid-collapse)
+Gunung Merapi dengan kolom asap, tiga lapis awan parallax, sinar matahari,
+burung, bukit dan sawah terasering, kolam cahaya dan bayangan panjang di tanah,
+serta rumput, batu, dan bunga di latar depan — tidak ada langit kosong.
 
-## Run the harness
+## Teknis
 
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-```
+- Statis murni: `game/index.html` + `game/style.css` + `game/src/*.js`,
+  tanpa gambar / audio / font eksternal, tanpa network request.
+- Suara dari WebAudio oscillator (denting, retak, gemuruh, desing angin, lonceng medali).
+- Fisika verlet sendiri (`physics.js`): titik + beam + rope + spring + roda
+  + balon, stres beam, patah, puing, dan pusat massa.
+- Screenshot deterministik: `?shot=0` runtuh, `?shot=1` terbang,
+  `?shot=2` jembatan, `?shot=3` hasil — seed tetap, frame sama setiap muat.
 
-Built fresh in a post-open session for
-`best-physics-sandbox-game-20261129-0300`. Original work: own idea, art,
-sounds, music and names.
+## Lisensi
+
+MIT — lihat `LICENSE`.
