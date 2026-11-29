@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUNTUH WORKS — 12 Parts · 5 Tools · 4 Arenas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <h1>RUNTUH WORKS <span>— 12 Parts · 5 Tools · 4 Arenas</span></h1>
+  <p id="arena-line"><strong id="arena-name">Menara Merapi</strong> · <span id="arena-goal">Bangun menara 6 lantai tahan gempa 7,0 SR</span></p>
+</header>
+<nav id="toolbar" aria-label="Build toolbar">
+  <button data-tool="beam" class="active" title="Beam Kayu ×12 (tombol 1)">🪵 Beam ×12</button>
+  <button data-tool="plank" title="Plank Baja ×8 (tombol 2)">▬ Plank ×8</button>
+  <button data-tool="wheel" title="Wheel ×4 (tombol 3)">⚙️ Wheel ×4</button>
+  <button data-tool="rope" title="Rope ×6 (tombol 4)">〰️ Rope ×6</button>
+  <button data-tool="spring" title="Spring ×3 (tombol 5)">🌀 Spring ×3</button>
+  <button data-tool="anchor" title="Anchor ×4 (tombol 6)">⚓ Anchor ×4</button>
+  <button data-tool="motor" title="Motor ×2 (tombol 7)">🔋 Motor ×2</button>
+  <button data-tool="balloon" title="Balloon ×2 (tombol 8)">🎈 Balloon ×2</button>
+  <button id="btn-quake" title="Picu gempa (tombol G)">🌋 GEMPA!</button>
+  <button id="btn-pause" title="Jeda (Spasi)">⏸ Jeda</button>
+  <button id="btn-reset" title="Reset arena (tombol R)">↺ Reset</button>
+</nav>
+<nav id="arenas" aria-label="Arena campaign">
+  <button data-arena="1" class="active">1 · Menara Merapi</button>
+  <button data-arena="2">2 · Jembatan Kali Brantas</button>
+  <button data-arena="3">3 · Landasan Pantai</button>
+  <button data-arena="4">4 · Gudang Runtuh</button>
+</nav>
+<main>
+  <canvas id="game" width="1280" height="720"></canvas>
+</main>
+<footer>
+  <span id="tool-label">Tool: BEAM — klik dua titik untuk memasang</span>
+  <span>Gravitasi + angin + gempa · Warna stres hijau→kuning→merah · Vektor kecepatan &amp; pusat massa terlihat · Suara WebAudio · Tanpa jaringan</span>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

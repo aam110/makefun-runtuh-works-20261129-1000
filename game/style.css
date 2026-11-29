@@ -1,0 +1,22 @@
+/* RUNTUH WORKS — page chrome around the canvas. The game frame itself
+   (HUD, annotations, minimap) is drawn in Canvas 2D by src/render.js. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #10131f; color: #e8eaf2; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { max-width: 1280px; margin: 0 auto; padding: 0 8px 12px; }
+#topbar { padding: 10px 4px 4px; }
+#topbar h1 { margin: 0; font-size: 26px; color: #ffd94d; letter-spacing: 1px; }
+#topbar h1 span { color: #fff; font-size: 16px; letter-spacing: 0; }
+#arena-line { margin: 4px 0 0; color: #c9cede; font-size: 14px; }
+#toolbar, #arenas { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; }
+#toolbar button, #arenas button {
+  background: #232838; color: #e8eaf2; border: 1px solid #3a4157; border-radius: 8px;
+  padding: 8px 12px; font-size: 14px; cursor: pointer;
+}
+#toolbar button:hover, #arenas button:hover { background: #2f3650; }
+#toolbar button.active, #arenas button.active { background: #ffd94d; color: #171a26; border-color: #ffd94d; font-weight: 700; }
+#btn-quake { background: #7a1f16; border-color: #e83c2e; font-weight: 700; }
+#btn-quake:hover { background: #93271c; }
+main { line-height: 0; }
+#game { width: 100%; height: auto; display: block; border: 2px solid #3a4157; border-radius: 10px; background: #5aa7dd; cursor: crosshair; }
+footer { display: flex; justify-content: space-between; gap: 16px; padding: 8px 4px; font-size: 13px; color: #8a8fa3; }
+#tool-label { color: #ffd94d; font-weight: 600; }
