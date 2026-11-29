@@ -1,43 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RUNTUH WORKS — 12 Parts · 5 Tools · 4 Arenas</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header id="topbar">
-  <h1>RUNTUH WORKS <span>— 12 Parts · 5 Tools · 4 Arenas</span></h1>
-  <p id="arena-line"><strong id="arena-name">Menara Merapi</strong> · <span id="arena-goal">Bangun menara 6 lantai tahan gempa 7,0 SR</span></p>
-</header>
-<nav id="toolbar" aria-label="Build toolbar">
-  <button data-tool="beam" class="active" title="Beam Kayu ×12 (tombol 1)">🪵 Beam ×12</button>
-  <button data-tool="plank" title="Plank Baja ×8 (tombol 2)">▬ Plank ×8</button>
-  <button data-tool="wheel" title="Wheel ×4 (tombol 3)">⚙️ Wheel ×4</button>
-  <button data-tool="rope" title="Rope ×6 (tombol 4)">〰️ Rope ×6</button>
-  <button data-tool="spring" title="Spring ×3 (tombol 5)">🌀 Spring ×3</button>
-  <button data-tool="anchor" title="Anchor ×4 (tombol 6)">⚓ Anchor ×4</button>
-  <button data-tool="motor" title="Motor ×2 (tombol 7)">🔋 Motor ×2</button>
-  <button data-tool="balloon" title="Balloon ×2 (tombol 8)">🎈 Balloon ×2</button>
-  <button id="btn-quake" title="Picu gempa (tombol G)">🌋 GEMPA!</button>
-  <button id="btn-pause" title="Jeda (Spasi)">⏸ Jeda</button>
-  <button id="btn-reset" title="Reset arena (tombol R)">↺ Reset</button>
-</nav>
-<nav id="arenas" aria-label="Arena campaign">
-  <button data-arena="1" class="active">1 · Menara Merapi</button>
-  <button data-arena="2">2 · Jembatan Kali Brantas</button>
-  <button data-arena="3">3 · Landasan Pantai</button>
-  <button data-arena="4">4 · Gudang Runtuh</button>
-</nav>
-<main>
-  <canvas id="game" width="1280" height="720"></canvas>
-</main>
-<footer>
-  <span id="tool-label">Tool: BEAM — klik dua titik untuk memasang</span>
-  <span>Gravitasi + angin + gempa · Warna stres hijau→kuning→merah · Vektor kecepatan &amp; pusat massa terlihat · Suara WebAudio · Tanpa jaringan</span>
-</footer>
-<script type="module" src="src/main.js"></script>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="logo">⛰️ RUNTUH WORKS</span><span class="tag">12 Parts · 5 Tools · 4 Arenas</span></div>
+    <nav id="arenas" aria-label="Arena">
+      <button data-arena="0" class="on">1 Menara Merapi</button>
+      <button data-arena="1">2 Jembatan Brantas</button>
+      <button data-arena="2">3 Landasan Pantai</button>
+      <button data-arena="3">4 Gudang Runtuh</button>
+    </nav>
+    <div class="topstats"><span>SKOR <b id="scoreTop">0</b></span><span>STABILITAS <b id="stabTop">100%</b></span><span>GEMPA <b id="quakeTop">0.0</b></span></div>
+  </header>
+  <div id="mid">
+    <aside id="toolbar" aria-label="Toolbar part">
+      <h2>🔧 TOOLBAR — PART</h2>
+      <div class="toolrow" data-tool="beam"><span class="tic">▬</span><b>Beam Kayu</b><i>×12</i></div>
+      <div class="toolrow" data-tool="wheel"><span class="tic">◉</span><b>Wheel</b><i>×4</i></div>
+      <div class="toolrow" data-tool="rope"><span class="tic">〰</span><b>Rope</b><i>×6</i></div>
+      <div class="toolrow" data-tool="spring"><span class="tic">∿</span><b>Spring</b><i>×3</i></div>
+      <div class="toolrow" data-tool="plank"><span class="tic">▭</span><b>Plank</b><i>×8</i></div>
+      <div class="toolrow" data-tool="anchor"><span class="tic">⚓</span><b>Anchor</b><i>×4</i></div>
+      <div class="toolrow" data-tool="motor"><span class="tic">⚙</span><b>Motor</b><i>×2</i></div>
+      <div class="toolrow" data-tool="balloon"><span class="tic">🎈</span><b>Balloon</b><i>×2</i></div>
+      <h2>🛠️ TOOLS</h2>
+      <div class="toolrow small"><span class="tic">✋</span><b>Grab / Seret</b><i>×5</i></div>
+      <div class="toolrow small"><span class="tic">✂</span><b>Cut Rope</b><i>×5</i></div>
+      <div class="toolrow small"><span class="tic">💣</span><b>Bom Runtuh</b><i>×5</i></div>
+      <div class="toolrow small"><span class="tic">🌪️</span><b>Angin Kencang</b><i>×5</i></div>
+      <div class="toolrow small"><span class="tic">🌋</span><b>Gempa 7.0</b><i>×5</i></div>
+      <div class="hint">Klik part lalu klik di arena untuk menaruh. Drag joint untuk menggeser. Spasi = gempa.</div>
+    </aside>
+    <main id="stage">
+      <canvas id="game" width="760" height="560" aria-label="RUNTUH WORKS: sandbox fisika 2D — bangun menara, jembatan, dan kendaraan lalu uji dengan gempa, angin, dan beban truk"></canvas>
+      <div id="banner">MENARA MERAPI — tahan gempa 7.0!</div>
+      <div id="toast">Struktur runtuh! 3 joint patah.</div>
+    </main>
+    <aside id="panel" aria-label="Panel kontrol">
+      <section><h2>🎯 OBJEKTIF</h2><p id="objective">Bangun menara setinggi 6 lantai dari Beam &amp; Plank, lalu tahan gempa 7.0 selama 10 detik.</p></section>
+      <section><h2>🎛️ KONTROL SIMULASI</h2>
+        <label>Gravitasi <b id="gVal">9.8 m/s²</b><input id="grav" type="range" min="1" max="20" value="10"></label>
+        <label>Angin <b id="wVal">+3.0</b><input id="wind" type="range" min="-10" max="10" value="3"></label>
+        <label>Gempa <b id="qVal">7.0 Mw</b><input id="quake" type="range" min="0" max="9" value="7"></label>
+        <div class="btnrow"><button id="btnQuake">🌋 GEMPA!</button><button id="btnWind">🌪️ ANGIN</button><button id="btnReset">↺ RESET</button></div>
+      </section>
+      <section><h2>📊 METER GEMPA</h2><div id="quakeMeter"><div id="quakeFill"></div><span id="quakeLabel">7.0 Mw — KUAT</span></div></section>
+      <section><h2>🗺️ MINIMAP ARENA</h2><div id="minimap"><span class="mm mm1">▲ MERAPI</span><span class="mm mm2">≋ BRANTAS</span><span class="mm mm3">➤ PANTAI</span><span class="mm mm4">▣ GUDANG</span><span id="mmYou">● KAMU</span></div></section>
+      <section><h2>🎨 LEGENDA MATERIAL</h2><ul id="legend">
+        <li><i class="sw wood"></i>Kayu — ringan, patah 40 kN</li>
+        <li><i class="sw steel"></i>Baja — kuat, patah 120 kN</li>
+        <li><i class="sw rubber"></i>Karet — lentur, patah 25 kN</li>
+        <li><i class="sw heat"></i>Heat stres: hijau→kuning→merah</li>
+      </ul></section>
+      <section><h2>🏆 SKOR &amp; MEDALI</h2><p id="medals">🥇 Emas ×1 &nbsp; 🥈 Perak ×2 &nbsp; 🥉 Perunggu ×1 &nbsp; <b>Skor 8.450</b></p></section>
+    </aside>
+  </div>
+  <footer id="statusbar">
+    <span>🖱️ Klik = taruh part &nbsp;·&nbsp; Drag = geser joint &nbsp;·&nbsp; Spasi = gempa &nbsp;·&nbsp; R = reset &nbsp;·&nbsp; 1–4 = ganti arena</span>
+    <span id="statusRight">Fisika: gravitasi + angin + gempa · 60 fps · tanpa jaringan</span>
+  </footer>
+</div>
+<div id="results" hidden>
+  <div class="card">
+    <h2>🏆 HASIL — GUDANG RUNTUH</h2>
+    <div class="bigscore">SKOR AKHIR <b>8.450</b> <span class="medal">🥇 EMAS</span></div>
+    <table>
+      <tr><td>Stabilitas struktur</td><td><b>92%</b></td><td>★★★★☆</td></tr>
+      <tr><td>Efisiensi part (dipakai 31/41)</td><td><b>88%</b></td><td>★★★★☆</td></tr>
+      <tr><td>Keruntuhan terkendali</td><td><b>95%</b></td><td>★★★★★</td></tr>
+      <tr><td>Waktu bangun</td><td><b>03:12</b></td><td>★★★☆☆</td></tr>
+    </table>
+    <p class="rating">RATING STRUKTUR: <b>STRUKTUR A — TAHAN GEMPA</b></p>
+    <div class="arenas-done">
+      <span>✅ 1 Menara Merapi — 2.150</span><span>✅ 2 Jembatan Brantas — 2.400</span>
+      <span>✅ 3 Landasan Pantai — 1.900</span><span>✅ 4 Gudang Runtuh — 2.000</span>
+    </div>
+    <p class="replay">↺ REPLAY RUTE: Merapi → Brantas → Pantai → Gudang &nbsp;·&nbsp; <button id="btnAgain">MAIN LAGI</button> <button id="btnNext">ARENA BERIKUTNYA ▸</button></p>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
 </body>
 </html>

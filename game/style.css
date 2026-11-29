@@ -1,22 +1,63 @@
-/* RUNTUH WORKS — page chrome around the canvas. The game frame itself
-   (HUD, annotations, minimap) is drawn in Canvas 2D by src/render.js. */
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; background: #10131f; color: #e8eaf2; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-body { max-width: 1280px; margin: 0 auto; padding: 0 8px 12px; }
-#topbar { padding: 10px 4px 4px; }
-#topbar h1 { margin: 0; font-size: 26px; color: #ffd94d; letter-spacing: 1px; }
-#topbar h1 span { color: #fff; font-size: 16px; letter-spacing: 0; }
-#arena-line { margin: 4px 0 0; color: #c9cede; font-size: 14px; }
-#toolbar, #arenas { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; }
-#toolbar button, #arenas button {
-  background: #232838; color: #e8eaf2; border: 1px solid #3a4157; border-radius: 8px;
-  padding: 8px 12px; font-size: 14px; cursor: pointer;
-}
-#toolbar button:hover, #arenas button:hover { background: #2f3650; }
-#toolbar button.active, #arenas button.active { background: #ffd94d; color: #171a26; border-color: #ffd94d; font-weight: 700; }
-#btn-quake { background: #7a1f16; border-color: #e83c2e; font-weight: 700; }
-#btn-quake:hover { background: #93271c; }
-main { line-height: 0; }
-#game { width: 100%; height: auto; display: block; border: 2px solid #3a4157; border-radius: 10px; background: #5aa7dd; cursor: crosshair; }
-footer { display: flex; justify-content: space-between; gap: 16px; padding: 8px 4px; font-size: 13px; color: #8a8fa3; }
-#tool-label { color: #ffd94d; font-weight: 600; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1b2a4a;font-family:Verdana,Arial,sans-serif;color:#eef3ff}
+#app{width:1280px;height:720px;margin:0 auto;display:flex;flex-direction:column;background:linear-gradient(#274b8f,#16233f)}
+#topbar{height:52px;display:flex;align-items:center;gap:14px;padding:0 12px;background:#0e1a33;border-bottom:3px solid #ffb300}
+.brand .logo{font-size:21px;font-weight:900;color:#ffd54a;letter-spacing:1px}
+.brand .tag{font-size:11px;color:#9fd8ff;margin-left:8px}
+#arenas{display:flex;gap:6px}
+#arenas button{background:#22406e;color:#dfeaff;border:1px solid #4a6ea8;border-radius:6px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer}
+#arenas button.on{background:#ffb300;color:#231a00;border-color:#ffd54a}
+.topstats{margin-left:auto;display:flex;gap:14px;font-size:12px}
+.topstats b{color:#ffd54a}
+#mid{flex:1;display:flex;min-height:0}
+#toolbar{width:168px;background:#12203c;border-right:2px solid #33507e;padding:8px;overflow:hidden}
+#toolbar h2,#panel h2{font-size:11px;color:#ffd54a;margin:8px 0 5px;letter-spacing:.5px}
+#toolbar h2:first-child{margin-top:0}
+.toolrow{display:flex;align-items:center;gap:7px;background:#1d335c;border:1px solid #3c5c96;border-radius:6px;padding:6px 7px;margin-bottom:5px;font-size:12px}
+.toolrow .tic{font-size:15px;width:20px;text-align:center}
+.toolrow b{flex:1}
+.toolrow i{color:#8affc1;font-style:normal;font-weight:800}
+.toolrow.small{font-size:11px;padding:4px 7px}
+.toolrow.sel{outline:2px solid #ffb300;background:#2c4a80}
+.hint{font-size:10px;line-height:1.5;color:#a9c4ec;margin-top:8px}
+#stage{flex:1;position:relative;background:#0a1428}
+#game{width:100%;height:100%;display:block}
+#banner{position:absolute;top:8px;left:10px;background:rgba(10,20,40,.82);border:2px solid #ffb300;color:#ffe082;font-size:13px;font-weight:800;padding:6px 10px;border-radius:6px}
+#toast{position:absolute;bottom:10px;left:10px;background:rgba(120,20,20,.9);color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:6px;display:none}
+#panel{width:252px;background:#12203c;border-left:2px solid #33507e;padding:9px 10px;overflow:hidden;font-size:11px}
+#panel section{margin-bottom:9px}
+#panel p{line-height:1.45;color:#d7e4ff}
+#panel label{display:block;margin:4px 0}
+#panel label b{color:#ffd54a;float:right}
+#panel input[type=range]{width:100%;accent-color:#ffb300}
+.btnrow{display:flex;gap:6px;margin-top:6px}
+.btnrow button{flex:1;background:#ffb300;border:0;border-radius:6px;padding:7px 4px;font-weight:800;font-size:11px;cursor:pointer}
+#btnWind{background:#4fc3f7}
+#btnReset{background:#cfd8dc}
+#quakeMeter{height:22px;background:#0a1428;border:1px solid #3c5c96;border-radius:5px;position:relative;overflow:hidden}
+#quakeFill{height:100%;width:78%;background:repeating-linear-gradient(45deg,#ff5722 0 8px,#ffb300 8px 16px)}
+#quakeLabel{position:absolute;inset:0;text-align:center;line-height:22px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000}
+#minimap{height:64px;background:linear-gradient(#7ec8f7,#3d7d4a);border:1px solid #3c5c96;border-radius:6px;position:relative;font-size:10px;font-weight:800}
+.mm{position:absolute;color:#10243f;background:rgba(255,255,255,.75);padding:2px 4px;border-radius:4px}
+.mm1{left:8px;top:6px}.mm2{left:96px;top:34px}.mm3{right:8px;top:8px}.mm4{left:88px;top:6px}
+#mmYou{position:absolute;left:16px;top:30px;color:#ff1744}
+#legend{list-style:none;line-height:1.7}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sw.wood{background:#a9743f}.sw.steel{background:#90a4ae}.sw.rubber{background:#7e57c2}
+.sw.heat{background:linear-gradient(90deg,#43a047,#ffee58,#e53935)}
+#medals{font-size:12px}
+#statusbar{height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 10px;background:#0e1a33;font-size:11px;color:#a9c4ec;border-top:2px solid #33507e}
+#results{position:fixed;inset:0;background:rgba(6,12,26,.72);display:flex;align-items:center;justify-content:center;z-index:5}
+#results[hidden]{display:none}
+#results .card{width:640px;background:#122a52;border:3px solid #ffb300;border-radius:12px;padding:18px 22px;color:#eef3ff}
+#results h2{color:#ffd54a;margin-bottom:8px}
+.bigscore{font-size:20px;margin-bottom:10px}
+.bigscore .medal{color:#ffd54a}
+#results table{width:100%;border-collapse:collapse;margin-bottom:10px}
+#results td{padding:6px 4px;border-bottom:1px solid #33507e;font-size:13px}
+#results td:nth-child(2){text-align:right}
+.rating{font-size:14px;margin-bottom:10px}
+.arenas-done{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;margin-bottom:12px}
+.replay{font-size:12px}
+.replay button{background:#ffb300;border:0;border-radius:6px;padding:7px 10px;font-weight:800;cursor:pointer}
+#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
