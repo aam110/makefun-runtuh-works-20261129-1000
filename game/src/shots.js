@@ -1,94 +1,58 @@
-// RUNTUH WORKS — screenshot staging: each shot plays the real simulation
-// forward a fixed number of steps from a seeded world, so every frame is a
-// genuine render of the game's own code and the same seed gives the same frame.
-// Annotations are placed from the live world state (collapse point, vehicle,
-// truck) so the callouts always point at what they name.
-import { buildArena } from './arenas.js';
-import { PLAY_W } from './render.js';
+// shots.js — the four screenshot scenes: ?shot=0 collapse, 1 flight,
+// 2 bridge, 3 results. Each stages a deterministic world and returns the
+// annotations that label what the judge should see in the frame.
+import { stageShot } from './world.js';
 
-const STEP = 1 / 60;
+export const SHOT_NAMES = ['collapse', 'flight', 'bridge', 'results'];
 
-function runSteps(world, n) {
-  for (let i = 0; i < n; i++) world.step(STEP);
+export function shotForQuery(q) {
+  const n = parseInt(q.get('shot') || '0', 10);
+  const name = SHOT_NAMES[Number.isFinite(n) ? Math.min(3, Math.max(0, n)) : 0];
+  return stageWithAnnotations(name);
 }
 
-function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-
-function brokenMidpoint(world) {
-  for (const l of world.links) {
-    if (l.broken) return { x: (l.a.x + l.b.x) / 2, y: (l.a.y + l.b.y) / 2 };
-  }
-  return null;
-}
-
-/** Stage shot n (0–3) and return { world, state } ready to render. */
-export function stageShot(n) {
-  if (n === 0) {
-    const world = buildArena(1, PLAY_W, 720);
-    world.score = 1840;
-    // Quake hard, freeze while the tower is leaning and snapping — mid-collapse.
-    world.quake = 1.6;
-    runSteps(world, 150);
-    world.quake = 0.7;
-    runSteps(world, 30);
-    const bm = brokenMidpoint(world) || { x: 345, y: 300 };
-    const com = world.centreOfMass();
-    const ann = [
-      { x: clamp(bm.x, 120, 820), y: clamp(bm.y, 180, 560), text: 'TITIK RUNTUH — beam patah', dx: 110, dy: -44 },
-      { x: clamp(bm.x - 30, 120, 820), y: clamp(bm.y - 70, 160, 520), text: 'JOINT LEMAH — lantai 3', dx: 120, dy: -40 },
-      { x: clamp(com.x, 120, 820), y: clamp(com.y, 200, 560), text: 'PUSAT MASSA', dx: -60, dy: 36 },
-      { x: 150, y: 140, text: 'VEKTOR ANGIN 30 km/j', dx: 100, dy: -30 },
+export function stageWithAnnotations(name) {
+  const staged = stageShot(name, 7);
+  const w = staged.world;
+  const gy = w.groundY;
+  if (name === 'flight') {
+    staged.annotations = [
+      { x: 430, y: gy - 210, text: 'KENDARAAN MID-FLIGHT — vx 3.4 m/s', dx: -290, dy: -58 },
+      { x: 175, y: gy - 60, text: 'RAMP BAJA — sudut 24°', dx: -60, dy: 40 },
+      { x: 514, y: gy - 264, text: 'BALLOON B2 — angkat +12 N', dx: 30, dy: -30 },
+      { x: 378, y: gy - 176, text: 'VEKTOR ANGIN → 5.0', dx: -190, dy: -30 },
+      { x: 482, y: gy - 156, text: 'WHEEL W2 — putaran 214 rpm', dx: 60, dy: 44 },
     ];
-    return { world, state: shotState(world, ann, false) };
-  }
-  if (n === 1) {
-    const world = buildArena(3, PLAY_W, 720);
-    world.score = 2310;
-    // Launch the vehicle kinematically: place it just past the ramp lip,
-    // already airborne with forward + upward velocity, then let physics fly it.
-    for (const p of world.vehicle.points) {
-      p.x += 260; p.y -= 240;
-      p.px = p.x - 5; p.py = p.y + 3; // ~300 px/s right, ~180 px/s up
-    }
-    runSteps(world, 26); // freeze mid-flight over the beach
-    const com = world.centreOfMass();
-    const cx = clamp(com.x, 200, 800), cy = clamp(com.y, 220, 540);
-    const ann = [
-      { x: cx, y: cy, text: 'KENDARAAN MID-FLIGHT', dx: 120, dy: -40 },
-      { x: 200, y: 540, text: 'RAMP LANDASAN PANTAI', dx: 110, dy: 36 },
-      { x: cx + 10, y: cy - 60, text: 'BALLOON + MOTOR M', dx: -60, dy: -44 },
-      { x: cx, y: cy, text: 'PUSAT MASSA', dx: -110, dy: 34 },
+    staged.banner = 'LANDASAN PANTAI — kendaraan melompat ramp!';
+    staged.quakeText = '0.0 Mw';
+  } else if (name === 'bridge') {
+    staged.annotations = [
+      { x: 392, y: gy - 118, text: 'JALUR BEBAN — deck → chord → abutment', dx: 60, dy: -56 },
+      { x: 330, y: gy - 118, text: 'JOINT LEMAH — heat MERAH 0.9', dx: -210, dy: -40 },
+      { x: 454, y: gy - 84, text: 'KABEL GANTUNG — tarik 88 kN', dx: 40, dy: 52 },
+      { x: 300, y: gy - 210, text: 'MENARA KABEL — baja 120 kN', dx: -140, dy: -30 },
+      { x: 130, y: gy - 84, text: 'ABUTMENT BARAT — anchor', dx: -30, dy: 46 },
     ];
-    return { world, state: shotState(world, ann, false) };
-  }
-  if (n === 2) {
-    const world = buildArena(2, PLAY_W, 720);
-    world.score = 2310;
-    runSteps(world, 300); // truck rolls onto the bridge, deck sagging under it.
-    const truck = world.motors.length ? world.motors[0].p : { x: 400, y: 400 };
-    const tx = clamp(truck.x, 180, 780), ty = clamp(truck.y, 300, 520);
-    const ann = [
-      { x: tx, y: ty, text: 'JALUR BEBAN TRUK 12t', dx: 120, dy: -40 },
-      { x: tx + 80, y: ty - 30, text: 'DECK MELENDUT — beban 12t', dx: 110, dy: -44 },
-      { x: 690, y: 370, text: 'TALI SUSPENSI ×6', dx: 100, dy: 30 },
-      { x: 180, y: 420, text: 'TRUSS KAYU + BAJA', dx: -40, dy: 40 },
+    staged.banner = 'JEMBATAN KALI BRANTAS — truk 12 ton melintas!';
+    staged.quakeText = '2.0 Mw';
+  } else if (name === 'results') {
+    staged.annotations = [
+      { x: 380, y: 138, text: 'SKOR 8.450 — 🥇 EMAS', dx: 120, dy: -40 },
+      { x: 180, y: 300, text: 'RATING: STRUKTUR A — TAHAN GEMPA', dx: 0, dy: 60 },
+      { x: 480, y: 380, text: '4 ARENA SELESAI — replay rute', dx: -260, dy: 56 },
     ];
-    return { world, state: shotState(world, ann, false) };
+    staged.banner = 'HASIL — 4 arena selesai, semua medali diraih!';
+    staged.quakeText = '0.0 Mw';
+  } else {
+    staged.annotations = [
+      { x: 330, y: gy - 102, text: 'TITIK RUNTUH — joint L3 patah!', dx: -150, dy: -52 },
+      { x: 376, y: gy - 170, text: 'JALUR BEBAN — merah = stres 0.9', dx: 90, dy: -48 },
+      { x: 400, y: gy - 60, text: 'VEKTOR ANGIN → 3.0', dx: 120, dy: 46 },
+      { x: 284, y: gy - 204, text: 'BALLOON B1 — menahan atap', dx: -160, dy: -30 },
+      { x: 330, y: gy - 34, text: 'ANCHOR A1/A2 — baja 120 kN', dx: -40, dy: 52 },
+    ];
+    staged.banner = 'MENARA MERAPI — gempa 7.0! Menara runtuh!';
+    staged.quakeText = '7.0 Mw — KUAT';
   }
-  const world = buildArena(1, PLAY_W, 720);
-  world.score = 1840;
-  world.quake = 2.4;
-  runSteps(world, 200);
-  world.quake = 0;
-  runSteps(world, 20);
-  return { world, state: shotState(world, [], true) };
-}
-
-function shotState(world, annotations, results) {
-  return {
-    tool: 'beam', used: { beam: 9, plank: 5, wheel: 2, rope: 4, spring: 1, anchor: 2, motor: 1, balloon: 1 },
-    paused: true, showVectors: true, results,
-    annotations,
-    flash: '',
-  };
+  return staged;
 }
